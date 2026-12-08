@@ -1,20 +1,5 @@
-/// <reference path="../ItemElectric.ts" />
-
-class ItemBattery
-extends ItemElectric {
-	canProvideEnergy: boolean = true;
-
-	constructor(stringID: string, name: string, maxCharge: number, transferLimit: number, tier: number) {
-		super(stringID, name, maxCharge, transferLimit, tier, false);
-		ChargeItemRegistry.addToCreative(this.id, 0);
-		ChargeItemRegistry.addToCreative(this.id, maxCharge);
-	}
-
-	onIconOverride(item: ItemInstance): Item.TextureData {
-		const data = MathUtil.setInRange(item.data, 1, 27);
-		return {name: this.icon.name, meta: Math.round((27 - data) / 26 * 4)};
-	}
-}
+/// <reference path="./ItemBattery.ts" />
+/// <reference path="./ItemSingleUseBattery.ts" />
 
 ItemRegistry.registerItem(new ItemBattery("storageBattery", "re_battery", 10000, 100, 1));
 ItemRegistry.registerItem(new ItemBattery("storageAdvBattery", "adv_re_battery", 100000, 256, 2));
@@ -22,7 +7,7 @@ ItemRegistry.registerItem(new ItemBattery("storageCrystal", "energy_crystal", 10
 ItemRegistry.registerItem(new ItemBattery("storageLapotronCrystal", "lapotron_crystal", 10000000, 8192, 4));
 ItemRegistry.setRarity("storageLapotronCrystal", EnumRarity.UNCOMMON);
 
-ItemRegistry.createItem("singleUseBattery", {name: "single_use_battery", icon: "ic_single_use_battery"});
+ItemRegistry.registerItem(new ItemSingleUseBattery());
 ChargeItemRegistry.registerFlashItem(ItemID.singleUseBattery, "Eu", 1200);
 
 Item.addCreativeGroup("batteryEU", Translation.translate("Batteries"), [

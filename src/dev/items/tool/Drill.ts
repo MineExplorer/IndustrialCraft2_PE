@@ -45,12 +45,6 @@ class ToolDrill extends ElectricTool {
 		}
 	}
 
-	/*continueDestroyBlock(item: ItemInstance, coords: Callback.ItemUseCoordinates, block: Tile, progress: number): void {
-		if (progress > 0) {
-			this.playDestroySound(item, block, Player.get());
-		}
-	}*/
-
 	playDestroySound(coords: Vector, item: ItemInstance, block: Tile, player: number): void {
 		if (IC2Config.soundEnabled && ChargeItemRegistry.getEnergyStored(item) >= this.getEnergyPerUse(item)) {
 			const hardness = Block.getDestroyTime(block.id);

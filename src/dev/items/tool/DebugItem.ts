@@ -22,8 +22,9 @@ class DebugItem extends ItemElectric {
 		const client = Network.getClientForPlayer(player);
 		if (!client) return;
 
-		client.sendMessage(block.id+":"+block.data);
 		const region = WorldRegion.getForActor(player);
+		const state = region.getBlock(coords);
+		Game.message("id: " + block.id + ", state:" + JSON.stringify(state.getNamedStatesScriptable()));
 		const tile = region.getTileEntity(coords);
 		if (tile) {
 			const liquid = tile.liquidStorage?.getLiquidStored();

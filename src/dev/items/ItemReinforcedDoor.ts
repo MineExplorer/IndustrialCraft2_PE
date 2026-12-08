@@ -16,13 +16,13 @@ implements ItemBehavior {
         ) {
             const doorBlockId = Block.getNumericId(this.stringID);
             const rotation = BlockRegistry.getBlockRotation(player);
-            let placeData = rotation - 2;
             const vec = World.getVectorByBlockSide(rotation);
             const posLeft = new Vector3(coords.relative.x - vec.z, coords.relative.y, coords.relative.z + vec.x);
             const posRight = new Vector3(coords.relative.x + vec.z, coords.relative.y, coords.relative.z - vec.x);
             const leftBlockId = region.getBlockId(posLeft);
             const leftSolidBlocks= (+Block.isSolid(leftBlockId)) + (+Block.isSolid(region.getBlockId(posLeft.x, posLeft.y + 1, posLeft.z)));
             const rightSolidBlocks = (+Block.isSolid(region.getBlockId(posRight))) + (+Block.isSolid(region.getBlockId(posRight.x, posRight.y + 1, posRight.z)));
+            let placeData = rotation - 2;
             if (leftBlockId == BlockID.reinforcedDoor || rightSolidBlocks > leftSolidBlocks) {
                 placeData += 4;
             }

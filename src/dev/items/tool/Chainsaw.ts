@@ -30,6 +30,13 @@ implements IHandEquippedFuncs {
 		return true;
 	}
 
+	onItemUse(coords: Callback.ItemUseCoordinates, item: ItemStack, block: Tile, player: number): void {
+		if (block.id == VanillaTileID.pumpkin && coords.side > 1 &&
+			ICTool.useElectricItem(item, this.getEnergyPerUse(item), player)) {
+			this.shearPumpkin(coords, player);
+		}
+	}
+
 	onAttack(item: ItemInstance, victim: number, attacker: number): boolean {
 		if (ICTool.dischargeItem(item, this.getEnergyPerUse(item), attacker)) {
 			this.toolMaterial.damage = this.extraDamage;
@@ -60,5 +67,14 @@ implements IHandEquippedFuncs {
 		if (ICTool.stopPlaySound("ChainsawIdle.ogg")) {
 			ICTool.startPlaySound("ChainsawStop.ogg", false);
 		}
+	}
+
+	private shearPumpkin(coords: Callback.ItemUseCoordinates, player: number): void {
+		const region = WorldRegion.getForActor(player);
+		// carved_pumpkin direction: 0 - south, 1 - west, 2 - north, 3 - east
+		let direction = [2, 0, 1, 3][coords.side - 2];
+		region.setBlock(coords, VanillaTileID.carved_pumpkin, direction);
+		region.dropAtBlock(coords.relative.x, coords.relative.y, coords.relative.z, VanillaItemID.pumpkin_seeds, 1, 0);
+		region.playSound(coords.x + .5, coords.y + .5, coords.z + .5, "pumpkin.carve", 1, 1);
 	}
 }

@@ -77,4 +77,36 @@ implements IHandEquippedFuncs {
 		region.dropAtBlock(coords.relative.x, coords.relative.y, coords.relative.z, VanillaItemID.pumpkin_seeds, 1, 0);
 		region.playSound(coords.x + .5, coords.y + .5, coords.z + .5, "pumpkin.carve", 1, 1);
 	}
+
+	shearSheep(item: ItemInstance, entity: number, player: number): boolean {
+		const tag = Entity.getCompoundTag(entity);
+		if (!tag || tag.getByte("Sheared") || tag.getByte("IsBaby")) {
+			return false;
+		}
+		if (!ICTool.useElectricItem(item, this.getEnergyPerUse(item), player)) {
+			return false;
+		}
+		const pos = Entity.getPosition(entity);
+		// Entity.setCompoundTag crashes the game, so trigger the vanilla sheep event instead
+		Commands.exec(`event entity @e[type=sheep,x=${pos.x},y=${pos.y},z=${pos.z},r=0.5,c=1] minecraft:on_sheared`);
+
+		const region = WorldRegion.getForActor(player);
+		const color = tag.getByte("Color");
+		const count = MathUtil.randomInt(1, 3);
+		for (let i = 0; i < count; i++) {
+			const drop = region.dropItem(pos.x, pos.y + 1, pos.z, VanillaTileID.wool, 1, color);
+			Entity.setVelocity(drop, (Math.random() - Math.random()) * 0.1, Math.random() * 0.05, (Math.random() - Math.random()) * 0.1);
+		}
+		region.playSound(pos.x, pos.y, pos.z, "mob.sheep.shear", 1, 1);
+		return true;
+	}
 }
+
+Callback.addCallback("EntityInteract", function(entity: number, player: number) {
+	if (Entity.getType(entity) != EEntityType.SHEEP) return;
+	const item = Entity.getCarriedItem(player);
+	const tool = ItemRegistry.getInstanceOf(item.id);
+	if (tool instanceof ElectricChainsaw) {
+		tool.shearSheep(item, entity, player);
+	}
+});

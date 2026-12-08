@@ -24,12 +24,11 @@ class ItemBattery extends ItemElectric {
 			if (slot == selectedSlot) continue;
 
 			const target = player.getInventorySlot(slot);
-			if (ChargeItemRegistry.isValidStorage(target.id, "Eu", Number.MAX_SAFE_INTEGER) &&
-				ChargeItemRegistry.getEnergyStored(target) > 0) {
+			if (ChargeItemRegistry.isValidStorage(target.id, "Eu", Number.MAX_SAFE_INTEGER)) {
 				continue;
 			}
 
-			const available = Math.min(energyStored, this.transferLimit * 2);
+			const available = Math.min(energyStored, this.transferLimit * 8);
 			const energyAdded = ChargeItemRegistry.addEnergyTo(target, "Eu", available, this.tier, true);
 			if (energyAdded > 0) {
 				energyStored -= energyAdded;

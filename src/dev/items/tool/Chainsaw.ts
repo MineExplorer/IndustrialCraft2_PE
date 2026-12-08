@@ -88,7 +88,7 @@ implements IHandEquippedFuncs {
 		}
 		const pos = Entity.getPosition(entity);
 		// Entity.setCompoundTag crashes the game, so trigger the vanilla sheep event instead
-		Commands.exec(`event entity @e[type=sheep,x=${pos.x},y=${pos.y},z=${pos.z},r=0.5,c=1] minecraft:on_sheared`);
+		this.triggerEntityEvent("sheep", pos, "minecraft:on_sheared");
 
 		const region = WorldRegion.getForActor(player);
 		const color = tag.getByte("Color");
@@ -100,13 +100,65 @@ implements IHandEquippedFuncs {
 		region.playSound(pos.x, pos.y, pos.z, "mob.sheep.shear", 1, 1);
 		return true;
 	}
+
+	shearMooshroom(item: ItemInstance, entity: number, player: number): boolean {
+		const tag = Entity.getCompoundTag(entity);
+		if (!tag || tag.getByte("IsBaby")) {
+			return false;
+		}
+		if (!ICTool.useElectricItem(item, this.getEnergyPerUse(item), player)) {
+			return false;
+		}
+		const pos = Entity.getPosition(entity);
+		// vanilla mooshroom event, transforms it into a cow
+		this.triggerEntityEvent("mooshroom", pos, "become_cow");
+
+		const region = WorldRegion.getForActor(player);
+		// mooshroom variant: 0 - red, 1 - brown
+		const mushroom = tag.getInt("Variant") == 1 ? VanillaBlockID.brown_mushroom : VanillaBlockID.red_mushroom;
+		region.dropItem(pos.x, pos.y + 1, pos.z, mushroom, 5, 0);
+		region.playSound(pos.x, pos.y, pos.z, "mob.sheep.shear", 1, 1);
+		return true;
+	}
+
+	shearSnowGolem(item: ItemInstance, entity: number, player: number): boolean {
+		const tag = Entity.getCompoundTag(entity);
+		if (!tag || tag.getByte("Sheared")) {
+			return false;
+		}
+		if (!ICTool.useElectricItem(item, this.getEnergyPerUse(item), player)) {
+			return false;
+		}
+		const pos = Entity.getPosition(entity);
+		this.triggerEntityEvent("snow_golem", pos, "minecraft:on_sheared");
+
+		const region = WorldRegion.getForActor(player);
+		region.dropItem(pos.x, pos.y + 1.5, pos.z, VanillaBlockID.carved_pumpkin, 1, 0);
+		region.playSound(pos.x, pos.y, pos.z, "mob.sheep.shear", 1, 1);
+		return true;
+	}
+
+	private triggerEntityEvent(type: string, pos: Vector, event: string): void {
+		Commands.exec(`event entity @e[type=${type},x=${pos.x},y=${pos.y},z=${pos.z},r=0.5,c=1] ${event}`);
+	}
 }
 
 Callback.addCallback("EntityInteract", function(entity: number, player: number) {
-	if (Entity.getType(entity) != EEntityType.SHEEP) return;
+	const type = Entity.getType(entity);
+	if (type != EEntityType.SHEEP && type != EEntityType.MUSHROOM_COW && type != EEntityType.SNOW_GOLEM) return;
 	const item = Entity.getCarriedItem(player);
 	const tool = ItemRegistry.getInstanceOf(item.id);
 	if (tool instanceof ElectricChainsaw) {
-		tool.shearSheep(item, entity, player);
+		switch (type) {
+			case EEntityType.SHEEP:
+				tool.shearSheep(item, entity, player);
+				break;
+			case EEntityType.MUSHROOM_COW:
+				tool.shearMooshroom(item, entity, player);
+				break;
+			case EEntityType.SNOW_GOLEM:
+				tool.shearSnowGolem(item, entity, player);
+				break;
+		}
 	}
 });

@@ -22,19 +22,35 @@ ItemRegistry.registerItem(new ItemBattery("storageCrystal", "energy_crystal", 10
 ItemRegistry.registerItem(new ItemBattery("storageLapotronCrystal", "lapotron_crystal", 10000000, 8192, 4));
 ItemRegistry.setRarity("storageLapotronCrystal", EnumRarity.UNCOMMON);
 
+ItemRegistry.createItem("singleUseBattery", {name: "single_use_battery", icon: "ic_single_use_battery"});
+ChargeItemRegistry.registerFlashItem(ItemID.singleUseBattery, "Eu", 1200);
+
 Item.addCreativeGroup("batteryEU", Translation.translate("Batteries"), [
 	ItemID.storageBattery,
 	ItemID.storageAdvBattery,
 	ItemID.storageCrystal,
-	ItemID.storageLapotronCrystal
+	ItemID.storageLapotronCrystal,
+	ItemID.singleUseBattery
 ]);
 
 Callback.addCallback("PreLoaded", function() {
+	Recipes.addShaped({id: ItemID.singleUseBattery, count: 5, data: 0}, [
+		"x",
+		"r",
+		"d"
+	], ['x', ItemID.cableCopper1, 0, 'r', VanillaItemID.redstone, 0, 'd', ItemID.dustCoal, 0]);
+
+	Recipes.addShaped({id: ItemID.singleUseBattery, count: 5, data: 0}, [
+		"x",
+		"d",
+		"r"
+	], ['x', ItemID.cableCopper1, 0, 'r', VanillaItemID.redstone, 0, 'd', ItemID.dustCoal, 0]);
+
 	Recipes.addShaped({id: ItemID.storageBattery, count: 1, data: Item.getMaxDamage(ItemID.storageBattery)}, [
 		" x ",
 		"c#c",
 		"c#c"
-	], ['x', ItemID.cableTin1, 0, 'c', ItemID.casingTin, 0, '#', 331, 0]);
+	], ['x', ItemID.cableTin1, 0, 'c', ItemID.casingTin, 0, '#', VanillaItemID.redstone, 0]);
 
 	Recipes.addShaped({id: ItemID.storageAdvBattery, count: 1, data: Item.getMaxDamage(ItemID.storageAdvBattery)}, [
 		"xbx",

@@ -186,6 +186,8 @@ Translation.addTranslation("charging_re_battery", {en: "Charging RE-Battery", ru
 Translation.addTranslation("adv_charging_battery", {en: "Advanced Charging Battery", ru: "Продвинутый заряжающий аккумулятор", es: "Bateria Cargadora Avanzada", pt: "Bateria Carregadora Avançada", zh: "高级充电电池"});
 Translation.addTranslation("charging_energy_crystal", {en: "Charging Energy Crystal", ru: "Заряжающий энергетический кристалл", es: "Cargador de Cristales de Energía", pt: "Carregador de Cristais de Energia", zh: "能量水晶充电电池"});
 Translation.addTranslation("charging_lapotron_crystal", {en: "Charging Lapotron Crystal", ru: "Заряжающий лазуротроновый кристалл", es: "Cargador de Cristales Lapotron", pt: "Carregador de Cristais Lapotrônicos", zh: "兰波顿充电电池"});
+Translation.addTranslation("re_battery", {en: "RE-Battery", ru: "Аккумулятор", es: "Batería Recargable", pt: "Bateria Reutilizável", zh: "充电电池"});
+Translation.addTranslation("single_use_battery", {en: "Single-Use Battery", ru: "Одноразовая батарейка", es: "Batería de un solo uso", pt: "Pilha", zh: "一次性电池"});
 
 // Upgrades
 Translation.addTranslation("mfsu_upgrade", {en: "MFSU Upgrade Kit", ru: "Набор улучшения МФСУ", es: "Kit de Actualización MFSU", pt: "Kit de Melhoria UAMF", zh: "MFSU升级组件"});

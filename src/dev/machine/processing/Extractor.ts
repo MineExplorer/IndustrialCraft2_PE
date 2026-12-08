@@ -22,7 +22,11 @@ Callback.addCallback("PreLoaded", function() {
 	dictionary.addRecipe({id: ItemID.latex}, {id: ItemID.rubber, count: 3});
 	dictionary.addRecipe({id: BlockID.rubberTreeSapling}, {id: ItemID.rubber, count: 1});
 	dictionary.addRecipe({id: BlockID.rubberTreeLog}, {id: ItemID.rubber, count: 1});
-	dictionary.addRecipe({id: VanillaBlockID.wool}, {id: 35, count: 1});
+	dictionary.addRecipe({id: VanillaBlockID.wool}, {id: VanillaBlockID.wool, count: 1});
+	dictionary.addRecipe({id: VanillaBlockID.clay}, {id: VanillaItemID.clay_ball, count: 4});
+	dictionary.addRecipe({id: VanillaBlockID.snow}, {id: VanillaItemID.snowball, count: 4});
+	dictionary.addRecipe({id: VanillaBlockID.brick_block}, {id: VanillaItemID.brick, count: 4});
+	dictionary.addRecipe({id: VanillaBlockID.nether_brick}, {id: VanillaItemID.netherbrick, count: 4});
 	dictionary.addRecipe({id: VanillaItemID.gunpowder}, {id: ItemID.dustSulfur, count: 1});
 	dictionary.addRecipe({id: ItemID.tinCanFull}, {id: ItemID.tinCanEmpty, count: 1}, 100);
 });
@@ -75,7 +79,7 @@ namespace Machine {
 
 	MachineRegistry.registerPrototype(BlockID.extractor, new Extractor());
 
-	MachineRecipeRegistry.registerDictionary("extractor", new MachineRecipe.ProcessingRecipeDictionary(400));
+	MachineRecipeRegistry.registerDictionary("extractor", new MachineRecipe.ProcessingRecipeDictionary(300));
 
 	StorageInterface.createInterface(BlockID.extractor, {
 		slots: {

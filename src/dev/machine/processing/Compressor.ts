@@ -20,15 +20,15 @@ Callback.addCallback("PreLoaded", function() {
 
 	const dictionary: MachineRecipe.ProcessingRecipeDictionary = MachineRecipeRegistry.getDictionary("compressor");
 	// Blocks
-	dictionary.addRecipe({id: VanillaBlockID.sand, count: 4, data: 0}, {id: 24, count: 1, data: 0});
+	dictionary.addRecipe({id: VanillaBlockID.sand, count: 4, data: 0}, {id: VanillaBlockID.sandstone, count: 1, data: 0});
 	dictionary.addRecipe({id: VanillaBlockID.sand, count: 4, data: 1}, {id: VanillaBlockID.red_sandstone, count: 1, data: 0});
 	dictionary.addRecipe({id: VanillaItemID.clay_ball, count: 4}, {id: VanillaBlockID.clay, count: 1});
-	dictionary.addRecipe({id: VanillaItemID.brick, count: 4}, {id: 45, count: 1});
-	dictionary.addRecipe({id: VanillaItemID.netherbrick, count: 4}, {id: 112, count: 1});
-	dictionary.addRecipe({id: VanillaItemID.glowstone_dust, count: 4}, {id: 89, count: 1});
-	dictionary.addRecipe({id: VanillaItemID.quartz, count: 4}, {id: 155, count: 1, data: 0});
+	dictionary.addRecipe({id: VanillaItemID.brick, count: 4}, {id: VanillaBlockID.brick_block, count: 1});
+	dictionary.addRecipe({id: VanillaItemID.netherbrick, count: 4}, {id: VanillaBlockID.nether_brick, count: 1});
+	dictionary.addRecipe({id: VanillaItemID.glowstone_dust, count: 4}, {id: VanillaBlockID.glowstone, count: 1});
+	dictionary.addRecipe({id: VanillaItemID.quartz, count: 4}, {id: VanillaBlockID.quartz_block, count: 1, data: 0});
 	dictionary.addRecipe({id: VanillaItemID.snowball}, {id: VanillaBlockID.snow, count: 1});
-	dictionary.addRecipe({id: VanillaBlockID.snow}, {id: 79, count: 1});
+	dictionary.addRecipe({id: VanillaBlockID.snow, count: 4}, {id: VanillaBlockID.ice, count: 1});
 	dictionary.addRecipe({id: VanillaBlockID.ice, count: 9}, {id: VanillaBlockID.packed_ice, count: 1});
 	dictionary.addRecipe({id: VanillaBlockID.packed_ice, count: 9}, {id: VanillaBlockID.blue_ice, count: 1});
 	dictionary.addRecipe({id: VanillaItemID.bone_meal, count: 9}, {id: VanillaBlockID.bone_block, count: 1});
@@ -39,7 +39,7 @@ Callback.addCallback("PreLoaded", function() {
 	dictionary.addRecipe({id: ItemID.ingotAlloy}, {id: ItemID.plateAlloy, count: 1});
 	dictionary.addRecipe({id: ItemID.carbonMesh}, {id: ItemID.carbonPlate, count: 1});
 	dictionary.addRecipe({id: ItemID.coalBall}, {id: ItemID.coalBlock, count: 1});
-	dictionary.addRecipe({id: ItemID.coalChunk}, {id: 264, count: 1});
+	dictionary.addRecipe({id: ItemID.coalChunk}, {id: VanillaItemID.diamond, count: 1});
 	dictionary.addRecipe({id: ItemID.cellEmpty}, {id: ItemID.cellAir, count: 1});
 	dictionary.addRecipe({id: ItemID.dustLapis}, {id: ItemID.plateLapis, count: 1});
 	dictionary.addRecipe({id: VanillaItemID.blaze_powder, count: 5}, {id: VanillaItemID.blaze_rod, count: 1});
@@ -56,13 +56,13 @@ Callback.addCallback("PreLoaded", function() {
 	dictionary.addRecipe({id: ItemID.plateLapis, count: 9}, {id: ItemID.densePlateLapis, count: 1});
 
 	// Compact
-	dictionary.addRecipe({id: VanillaItemID.redstone, count: 9}, {id: 152, count: 1});
-	dictionary.addRecipe({id: VanillaItemID.lapis_lazuli, count: 9}, {id: 22, count: 1});
+	dictionary.addRecipe({id: VanillaItemID.redstone, count: 9}, {id: VanillaBlockID.redstone_block, count: 1});
+	dictionary.addRecipe({id: VanillaItemID.lapis_lazuli, count: 9}, {id: VanillaBlockID.lapis_block, count: 1});
 	dictionary.addRecipe({id: VanillaItemID.coal, count: 9}, {id: VanillaBlockID.coal_block, count: 1});
-	dictionary.addRecipe({id: VanillaItemID.diamond, count: 9}, {id: 57, count: 1});
-	dictionary.addRecipe({id: VanillaItemID.emerald, count: 9}, {id: 133, count: 1});
-	dictionary.addRecipe({id: VanillaItemID.iron_ingot, count: 9}, {id: 42, count: 1});
-	dictionary.addRecipe({id: VanillaItemID.gold_ingot, count: 9}, {id: 41, count: 1});
+	dictionary.addRecipe({id: VanillaItemID.diamond, count: 9}, {id: VanillaBlockID.diamond_block, count: 1});
+	dictionary.addRecipe({id: VanillaItemID.emerald, count: 9}, {id: VanillaBlockID.emerald_block, count: 1});
+	dictionary.addRecipe({id: VanillaItemID.iron_ingot, count: 9}, {id: VanillaBlockID.iron_block, count: 1});
+	dictionary.addRecipe({id: VanillaItemID.gold_ingot, count: 9}, {id: VanillaBlockID.gold_block, count: 1});
 	dictionary.addRecipe({id: VanillaItemID.netherite_ingot, count: 9}, {id: VanillaBlockID.netherite_block, count: 1});
 	dictionary.addRecipe({id: ItemID.ingotCopper, count: 9}, {id: BlockID.blockCopper, count: 1});
 	dictionary.addRecipe({id: ItemID.ingotTin, count: 9}, {id: BlockID.blockTin, count: 1});
@@ -78,6 +78,7 @@ Callback.addCallback("PreLoaded", function() {
 	dictionary.addRecipe({id: ItemID.dustSmallGold, count: 9}, {id: ItemID.dustGold, count: 1}, 50);
 	dictionary.addRecipe({id: ItemID.dustSmallLead, count: 9}, {id: ItemID.dustLead, count: 1}, 50);
 	dictionary.addRecipe({id: ItemID.dustSmallSilver, count: 9}, {id: ItemID.dustSilver, count: 1}, 50);
+	dictionary.addRecipe({id: ItemID.dustSmallSteel, count: 9}, {id: ItemID.dustSteel, count: 1}, 50);
 	dictionary.addRecipe({id: ItemID.dustSmallSulfur, count: 9}, {id: ItemID.dustSulfur, count: 1}, 50);
 	dictionary.addRecipe({id: ItemID.smallUranium235, count: 9}, {id: ItemID.uranium235, count: 1}, 50);
 	dictionary.addRecipe({id: ItemID.smallPlutonium, count: 9}, {id: ItemID.plutonium, count: 1}, 50);
@@ -131,7 +132,7 @@ namespace Machine {
 
 	MachineRegistry.registerPrototype(BlockID.compressor, new Compressor());
 
-	MachineRecipeRegistry.registerDictionary("compressor", new MachineRecipe.ProcessingRecipeDictionary(400));
+	MachineRecipeRegistry.registerDictionary("compressor", new MachineRecipe.ProcessingRecipeDictionary(300));
 
 	StorageInterface.createInterface(BlockID.compressor, {
 		slots: {

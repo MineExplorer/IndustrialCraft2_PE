@@ -37,11 +37,13 @@ Callback.addCallback("PreLoaded", function() {
 		"xxx"
 	], ['x', ItemID.dustCoal, 0, '#', 318, 0]);
 
-	Recipes.addShaped({id: ItemID.coalChunk, count: 1, data: 0}, [
-		"xxx",
-		"x#x",
-		"xxx"
-	], ['x', ItemID.coalBlock, -1, '#', 49, -1]);
+	for (let block of [VanillaBlockID.obsidian, VanillaBlockID.iron_block, VanillaBlockID.brick_block]) {
+		Recipes.addShaped({id: ItemID.coalChunk, count: 1, data: 0}, [
+			"xxx",
+			"x#x",
+			"xxx"
+		], ['x', ItemID.coalBlock, -1, '#', block, -1]);
+	}
 
 	Recipes.addShaped({id: ItemID.plateReinforcedIridium, count: 1, data: 0}, [
 		"xax",

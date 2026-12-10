@@ -157,7 +157,7 @@ namespace Machine {
 
 	MachineRegistry.registerPrototype(BlockID.oreWasher, new OreWasher());
 
-	MachineRecipeRegistry.registerDictionary("oreWasher", new MachineRecipe.ProcessingRecipeDictionary(200));
+	MachineRecipeRegistry.registerDictionary("oreWasher", new MachineRecipe.ProcessingRecipeDictionary(500));
 
 	MachineRegistry.createFluidStorageInterface(BlockID.oreWasher, {
 		slots: {

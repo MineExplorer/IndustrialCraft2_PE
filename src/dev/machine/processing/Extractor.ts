@@ -27,6 +27,7 @@ Callback.addCallback("PreLoaded", function() {
 	dictionary.addRecipe({id: VanillaBlockID.snow}, {id: VanillaItemID.snowball, count: 4});
 	dictionary.addRecipe({id: VanillaBlockID.brick_block}, {id: VanillaItemID.brick, count: 4});
 	dictionary.addRecipe({id: VanillaBlockID.nether_brick}, {id: VanillaItemID.netherbrick, count: 4});
+	dictionary.addRecipe({id: VanillaBlockID.honeycomb_block}, {id: VanillaItemID.honeycomb, count: 4});
 	dictionary.addRecipe({id: VanillaItemID.gunpowder}, {id: ItemID.dustSulfur, count: 1});
 	dictionary.addRecipe({id: ItemID.tinCanFull}, {id: ItemID.tinCanEmpty, count: 1}, 100);
 });
@@ -57,7 +58,7 @@ namespace Machine {
 
 	export class Extractor extends BasicProcessingMachine {
 		defaultEnergyDemand = 2;
-		defaultProcessTime = 400;
+		defaultProcessTime = 300;
 		upgrades = ["overclocker", "transformer", "energyStorage", "itemEjector", "itemPulling"];
 
 		getScreenByName(): UI.IWindow {

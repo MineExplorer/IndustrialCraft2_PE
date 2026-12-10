@@ -35,27 +35,29 @@ Callback.addCallback("PreLoaded", function() {
 	dictionary.addRecipe({id: VanillaItemID.dried_kelp, count: 9}, {id: VanillaBlockID.dried_kelp_block, count: 1});
 	
 	// Items
-	dictionary.addRecipe({id: ItemID.dustEnergium, count: 9}, {id: ItemID.storageCrystal, count: 1, data: Item.getMaxDamage(ItemID.storageCrystal)});
+	dictionary.addRecipe({id: ItemID.dustEnergium, count: 9}, {id: ItemID.storageCrystal, count: 1, data: Item.getMaxDamage(ItemID.storageCrystal)}, 400);
 	dictionary.addRecipe({id: ItemID.ingotAlloy}, {id: ItemID.plateAlloy, count: 1});
 	dictionary.addRecipe({id: ItemID.carbonMesh}, {id: ItemID.carbonPlate, count: 1});
 	dictionary.addRecipe({id: ItemID.coalBall}, {id: ItemID.coalBlock, count: 1});
-	dictionary.addRecipe({id: ItemID.coalChunk}, {id: VanillaItemID.diamond, count: 1});
+	dictionary.addRecipe({id: ItemID.coalChunk}, {id: VanillaItemID.diamond, count: 1}, 400);
 	dictionary.addRecipe({id: ItemID.cellEmpty}, {id: ItemID.cellAir, count: 1});
 	dictionary.addRecipe({id: ItemID.dustLapis}, {id: ItemID.plateLapis, count: 1});
 	dictionary.addRecipe({id: VanillaItemID.blaze_powder, count: 5}, {id: VanillaItemID.blaze_rod, count: 1});
 
 	// Dense Plates
-	dictionary.addRecipe({id: ItemID.plateIron, count: 9}, {id: ItemID.densePlateIron, count: 1});
-	dictionary.addRecipe({id: ItemID.plateGold, count: 9}, {id: ItemID.densePlateGold, count: 1});
-	dictionary.addRecipe({id: ItemID.plateTin, count: 9}, {id: ItemID.densePlateTin, count: 1});
-	dictionary.addRecipe({id: ItemID.plateCopper, count: 9}, {id: ItemID.densePlateCopper, count: 1});
-	dictionary.addRecipe({id: ItemID.plateBronze, count: 9}, {id: ItemID.densePlateBronze, count: 1});
-	dictionary.addRecipe({id: ItemID.plateSteel, count: 9}, {id: ItemID.densePlateSteel, count: 1});
-	dictionary.addRecipe({id: ItemID.plateLead, count: 9}, {id: ItemID.densePlateLead, count: 1});
-	dictionary.addRecipe({id: ItemID.plateSilver, count: 9}, {id: ItemID.densePlateSilver, count: 1});
-	dictionary.addRecipe({id: ItemID.plateLapis, count: 9}, {id: ItemID.densePlateLapis, count: 1});
+	dictionary.addRecipe({id: ItemID.plateIron, count: 9}, {id: ItemID.densePlateIron, count: 1}, 400);
+	dictionary.addRecipe({id: ItemID.plateGold, count: 9}, {id: ItemID.densePlateGold, count: 1}, 400);
+	dictionary.addRecipe({id: ItemID.plateTin, count: 9}, {id: ItemID.densePlateTin, count: 1}, 400);
+	dictionary.addRecipe({id: ItemID.plateCopper, count: 9}, {id: ItemID.densePlateCopper, count: 1}, 400);
+	dictionary.addRecipe({id: ItemID.plateBronze, count: 9}, {id: ItemID.densePlateBronze, count: 1}, 400);
+	dictionary.addRecipe({id: ItemID.plateSteel, count: 9}, {id: ItemID.densePlateSteel, count: 1}, 400);
+	dictionary.addRecipe({id: ItemID.plateLead, count: 9}, {id: ItemID.densePlateLead, count: 1}, 400);
+	dictionary.addRecipe({id: ItemID.plateSilver, count: 9}, {id: ItemID.densePlateSilver, count: 1}, 400);
+	dictionary.addRecipe({id: ItemID.plateLapis, count: 9}, {id: ItemID.densePlateLapis, count: 1}, 400);
 
 	// Compact
+	dictionary.addRecipe({id: VanillaItemID.iron_nugget, count: 9}, {id: VanillaItemID.iron_ingot, count: 1}, 200);
+	dictionary.addRecipe({id: VanillaItemID.gold_nugget, count: 9}, {id: VanillaItemID.gold_ingot, count: 1}, 200);
 	dictionary.addRecipe({id: VanillaItemID.redstone, count: 9}, {id: VanillaBlockID.redstone_block, count: 1});
 	dictionary.addRecipe({id: VanillaItemID.lapis_lazuli, count: 9}, {id: VanillaBlockID.lapis_block, count: 1});
 	dictionary.addRecipe({id: VanillaItemID.coal, count: 9}, {id: VanillaBlockID.coal_block, count: 1});
@@ -110,7 +112,7 @@ namespace Machine {
 
 	export class Compressor extends BasicProcessingMachine {
 		defaultEnergyDemand = 2;
-		defaultProcessTime = 400;
+		defaultProcessTime = 300;
 		upgrades = ["overclocker", "transformer", "energyStorage", "itemEjector", "itemPulling"];
 
 		getScreenByName(): UI.IWindow {

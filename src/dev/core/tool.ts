@@ -17,6 +17,7 @@ interface IHandEquippedFuncs {
 }
 
 namespace ICTool {
+	export const WRENCH_COLLECT_COST = 5;
 	const wrenchData: {[key: number]: IWrech} = {};
 	const handEquippedFuncs: {[key: number]: IHandEquippedFuncs} = {};
 	let lastCarriedItem: ItemInstance = new ItemStack();
@@ -106,7 +107,7 @@ namespace ICTool {
 			}
 
 			const item = new ItemStack(Entity.getCarriedItem(player));
-			if (!ICTool.isUseableWrench(item, 10)) {
+			if (!ICTool.isUseableWrench(item, WRENCH_COLLECT_COST)) {
 				return;
 			}
 			
@@ -119,7 +120,7 @@ namespace ICTool {
 			TileEntity.destroyTileEntity(tileEntity);
 			region.setBlock(coords, 0, 0);
 			region.dropAtBlock(coords.x, coords.y, coords.z, drop);
-			ICTool.useWrench(item, 10, player);
+			ICTool.useWrench(item, WRENCH_COLLECT_COST, player);
 			SoundLib.playSoundAtBlock(tileEntity, tileEntity.dimension, "Wrench.ogg");
 		}
 	}
@@ -189,7 +190,7 @@ namespace ICTool {
 Callback.addCallback("DestroyBlockStart", function(coords: Callback.ItemUseCoordinates, block: Tile) {
 	if (MachineRegistry.isMachine(block.id)) {
 		const item = Player.getCarriedItem();
-		if (ICTool.isUseableWrench(item, 10)) {
+		if (ICTool.isUseableWrench(item, ICTool.WRENCH_COLLECT_COST)) {
 			Network.sendToServer(IC2NetworkPackets.demontage, {x: coords.x, y: coords.y, z: coords.z});
 		}
 	}

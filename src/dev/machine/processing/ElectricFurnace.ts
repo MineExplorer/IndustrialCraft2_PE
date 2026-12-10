@@ -45,7 +45,7 @@ namespace Machine {
 
 	export class ElectricFurnace extends BasicProcessingMachine {
 		defaultEnergyDemand = 3;
-		defaultProcessTime = 130;
+		defaultProcessTime = 100;
 		defaultDrop = BlockID.ironFurnace;
 		upgrades = ["overclocker", "transformer", "energyStorage", "itemEjector", "itemPulling"];
 

@@ -3,7 +3,7 @@ implements IWrech {
 	constructor(stringID: string, name: string, icon: string) {
 		super(stringID, name, icon);
 		this.setMaxStack(1);
-		this.setMaxDamage(161);
+		this.setMaxDamage(160);
 		this.setCategory(ItemCategory.EQUIPMENT);
 		ICTool.registerWrench(this.id, this);
 	}

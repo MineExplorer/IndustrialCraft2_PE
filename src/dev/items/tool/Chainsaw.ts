@@ -79,6 +79,8 @@ implements IHandEquippedFuncs {
 	}
 
 	shearSheep(item: ItemInstance, entity: number, player: number): boolean {
+		if (!IC2Config.allowCommandExecution) return;
+
 		const tag = Entity.getCompoundTag(entity);
 		if (!tag || tag.getByte("Sheared") || tag.getByte("IsBaby")) {
 			return false;
@@ -102,6 +104,8 @@ implements IHandEquippedFuncs {
 	}
 
 	shearMooshroom(item: ItemInstance, entity: number, player: number): boolean {
+		if (!IC2Config.allowCommandExecution) return;
+
 		const tag = Entity.getCompoundTag(entity);
 		if (!tag || tag.getByte("IsBaby")) {
 			return false;
@@ -122,6 +126,8 @@ implements IHandEquippedFuncs {
 	}
 
 	shearSnowGolem(item: ItemInstance, entity: number, player: number): boolean {
+		if (!IC2Config.allowCommandExecution) return;
+
 		const tag = Entity.getCompoundTag(entity);
 		if (!tag || tag.getByte("Sheared")) {
 			return false;
@@ -144,6 +150,8 @@ implements IHandEquippedFuncs {
 }
 
 Callback.addCallback("EntityInteract", function(entity: number, player: number) {
+	if (!IC2Config.allowCommandExecution) return;
+
 	const type = Entity.getType(entity);
 	if (type != EEntityType.SHEEP && type != EEntityType.MUSHROOM_COW && type != EEntityType.SNOW_GOLEM) return;
 	const item = Entity.getCarriedItem(player);

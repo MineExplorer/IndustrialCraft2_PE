@@ -4,6 +4,7 @@ namespace IC2Config {
 	export let soundEnabled = getBool("sound_enabled");
 	export let voltageEnabled = getBool("voltage_enabled");
 	export let hardRecipes = getBool("hard_recipes");
+	export const allowCommandExecution = false;
 
 	export function getBool(name: string): boolean {
 		return __config__.getBool(name);

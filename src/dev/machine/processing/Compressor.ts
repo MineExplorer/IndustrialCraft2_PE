@@ -27,8 +27,8 @@ Callback.addCallback("PreLoaded", function() {
 	dictionary.addRecipe({id: VanillaItemID.netherbrick, count: 4}, {id: VanillaBlockID.nether_brick, count: 1});
 	dictionary.addRecipe({id: VanillaItemID.glowstone_dust, count: 4}, {id: VanillaBlockID.glowstone, count: 1});
 	dictionary.addRecipe({id: VanillaItemID.quartz, count: 4}, {id: VanillaBlockID.quartz_block, count: 1, data: 0});
-	dictionary.addRecipe({id: VanillaItemID.snowball}, {id: VanillaBlockID.snow, count: 1});
-	dictionary.addRecipe({id: VanillaBlockID.snow, count: 4}, {id: VanillaBlockID.ice, count: 1});
+	dictionary.addRecipe({id: VanillaItemID.snowball, count: 4}, {id: VanillaBlockID.snow, count: 1});
+	dictionary.addRecipe({id: VanillaBlockID.snow}, {id: VanillaBlockID.ice, count: 1});
 	dictionary.addRecipe({id: VanillaBlockID.ice, count: 9}, {id: VanillaBlockID.packed_ice, count: 1});
 	dictionary.addRecipe({id: VanillaBlockID.packed_ice, count: 9}, {id: VanillaBlockID.blue_ice, count: 1});
 	dictionary.addRecipe({id: VanillaItemID.bone_meal, count: 9}, {id: VanillaBlockID.bone_block, count: 1});

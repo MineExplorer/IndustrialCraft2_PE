@@ -61,22 +61,25 @@ function(api, field, result) {
 	result.id = result.count = 0;
 });
 
-Recipes.addShapeless({id: ItemID.lzhCondensator, count: 1, data: 1}, [{id: ItemID.lzhCondensator, data: -1}, IDConverter.getIDData("lapis_lazuli")],
-function(api, field, result) {
-	let index = 0;
-	let canBeRepaired = false;
-	for (let i = 0; i < field.length; i++) {
-		let slot = field[i];
-		if (slot.id == ItemID.lzhCondensator) {
-			if (slot.data <= 1) break;
-			canBeRepaired = true;
-			slot.data = Math.max(Math.floor(slot.data - 40000 / slot.count), 1);
-		} else if (slot.id != 0) {
-			index = i;
+Recipes.addShapeless({id: ItemID.lzhCondensator, count: 1, data: 1}, [
+		{id: ItemID.lzhCondensator, data: -1}, {id: VanillaItemID.lapis_lazuli, data: -1}
+	],
+	function(api, field, result) {
+		let index = 0;
+		let canBeRepaired = false;
+		for (let i = 0; i < field.length; i++) {
+			let slot = field[i];
+			if (slot.id == ItemID.lzhCondensator) {
+				if (slot.data <= 1) break;
+				canBeRepaired = true;
+				slot.data = Math.max(Math.floor(slot.data - 40000 / slot.count), 1);
+			} else if (slot.id != 0) {
+				index = i;
+			}
 		}
+		if (canBeRepaired) {
+			api.decreaseFieldSlot(index);
+		}
+		result.id = result.count = 0;
 	}
-	if (canBeRepaired) {
-		api.decreaseFieldSlot(index);
-	}
-	result.id = result.count = 0;
-});
+);

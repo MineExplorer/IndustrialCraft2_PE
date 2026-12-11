@@ -41,8 +41,7 @@ implements BlockItemBehavior {
 	}
 
 	onClick(coords: Callback.ItemUseCoordinates, item: ItemStack, block: Tile, playerUid: number): void {
-		const boneMeal = IDConverter.getIDData("bone_meal");
-		if (item.id == boneMeal.id && item.data == boneMeal.data) {
+		if (item.id == VanillaItemID.bone_meal) {
 			Game.prevent();
 			const region = WorldRegion.getForActor(playerUid);
 			const player = new PlayerEntity(playerUid);

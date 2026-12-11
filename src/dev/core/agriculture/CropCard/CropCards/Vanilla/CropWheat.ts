@@ -40,7 +40,7 @@ namespace Agriculture {
 		}
 
 		getProduct(): ItemInstance {
-			return IDConverter.getStack("wheat");
+			return new ItemStack(296, 1); // wheat
 		}
 
 		getSeed(te: ICropTileEntity): ItemInstance {

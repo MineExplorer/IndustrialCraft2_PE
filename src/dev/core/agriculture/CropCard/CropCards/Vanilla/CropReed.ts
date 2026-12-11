@@ -44,7 +44,7 @@ namespace Agriculture {
 		}
 
 		getGain(te: ICropTileEntity): ItemInstance {
-			return IDConverter.getStack("reeds",  te.data.currentSize - 1);
+			return new ItemStack(VanillaBlockID.reeds, te.data.currentSize - 1);
 		}
 
 		onEntityCollision(te: ICropTileEntity, entity: number) { return false }

@@ -4,7 +4,7 @@ ItemRegistry.createItem("weedEx", {name: "weed_ex", icon: "weed_ex", stack: 1, m
 Callback.addCallback("PreLoaded", function() {
 	Recipes.addShapeless({id: ItemID.fertilizer, count: 2, data: 0}, [
 		{id: ItemID.scrap, data: 0},
-		IDConverter.getIDData("bone_meal")
+		{id: VanillaItemID.bone_meal, data: 0}
 	]);
 	Recipes.addShapeless({id: ItemID.fertilizer, count: 2, data: 0}, [
 		{id: ItemID.scrap, data: 0},

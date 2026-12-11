@@ -26,7 +26,8 @@ namespace Agriculture {
 		getBaseSeed(): BaseSeed {
 			return {
 				...super.getBaseSeed(),
-				...IDConverter.getIDData("cocoa_beans"),
+				id: VanillaItemID.cocoa_beans,
+				data: 0,
 				size: 1,
 				growth: 0,
 				gain: 0,
@@ -51,7 +52,7 @@ namespace Agriculture {
 		}
 
 		getGain(te: ICropTileEntity): ItemInstance {
-			return IDConverter.getStack("cocoa_beans");
+			return new ItemStack(VanillaItemID.cocoa_beans, 1);
 		}
 
 		getGrowthDuration(te: ICropTileEntity): number {

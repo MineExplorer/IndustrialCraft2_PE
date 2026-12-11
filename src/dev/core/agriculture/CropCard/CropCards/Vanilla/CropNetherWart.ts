@@ -30,7 +30,8 @@ namespace Agriculture {
 		getBaseSeed(): BaseSeed {
 			return {
 				...super.getBaseSeed(),
-				...IDConverter.getIDData("nether_wart")
+				id: VanillaBlockID.nether_wart,
+				data: 0
 			};
 		}
 
@@ -43,7 +44,7 @@ namespace Agriculture {
 		}
 
 		getGain(te: ICropTileEntity): ItemInstance {
-			return IDConverter.getStack("nether_wart");
+			return new ItemStack(VanillaBlockID.nether_wart, 1);
 		}
 
 		tick(te: ICropTileEntity): void {

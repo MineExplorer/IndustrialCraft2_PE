@@ -39,7 +39,7 @@ namespace Agriculture {
 			if (Math.random() < 0.5) {
 				return { id: VanillaBlockID.melon_block, count: 1, data: 0 };
 			}
-			return IDConverter.getStack("melon_slice", MathUtil.randomInt(2, 6));
+			return new ItemStack(VanillaItemID.melon_slice, MathUtil.randomInt(2, 6));
 		}
 
 		getSeed(te: ICropTileEntity): ItemInstance {

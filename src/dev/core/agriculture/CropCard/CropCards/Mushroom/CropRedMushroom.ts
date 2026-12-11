@@ -18,7 +18,7 @@ namespace Agriculture {
 		}
 
 		getGain(te: ICropTileEntity): ItemInstance {
-			return IDConverter.getStack("red_mushroom");
+			return new ItemStack(VanillaBlockID.red_mushroom, 1);
 		}
 	}
 }

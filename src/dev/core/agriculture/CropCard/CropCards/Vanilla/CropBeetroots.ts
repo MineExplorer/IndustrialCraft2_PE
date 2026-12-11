@@ -36,7 +36,7 @@ namespace Agriculture {
 		}
 
 		getProduct(): ItemInstance {
-			return IDConverter.getStack("beetroot");
+			return new ItemStack(457, 1); // beetroot
 		}
 	}
 }

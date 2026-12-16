@@ -2,6 +2,7 @@
 
 class ItemBattery extends ItemElectric {
 	canProvideEnergy: boolean = true;
+	readonly noTargetTransferLimitMultiplier: number = 10;
 
 	constructor(stringID: string, name: string, maxCharge: number, transferLimit: number, tier: number) {
 		super(stringID, name, maxCharge, transferLimit, tier, false);
@@ -28,7 +29,7 @@ class ItemBattery extends ItemElectric {
 				continue;
 			}
 
-			const available = Math.min(energyStored, this.transferLimit * 8);
+			const available = Math.min(energyStored, this.transferLimit * this.noTargetTransferLimitMultiplier);
 			const energyAdded = ChargeItemRegistry.addEnergyTo(target, "Eu", available, this.tier, true);
 			if (energyAdded > 0) {
 				energyStored -= energyAdded;

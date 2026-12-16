@@ -186,8 +186,8 @@ Callback.addCallback("PreLoaded", function() {
 
 	for (let i = 1; i <= 16; i++) {
 		const color = PAINTER_INDEX_TO_COLOR[i-1];
-		const dye = IDConverter.getIDData(color + "_dye");
-		Recipes.addShapeless({id: ItemID["icPainter"+i], count: 1, data: 0}, [{id: ItemID.icPainter, data: 0}, {id: dye.id, data: dye.data}]);
+		const dyeId = VanillaItemID[color + "_dye"];
+		Recipes.addShapeless({id: ItemID["icPainter"+i], count: 1, data: 0}, [{id: ItemID.icPainter, data: 0}, {id: dyeId, data: 0}]);
 	}
 
 	// MFSU Upgrade Kit

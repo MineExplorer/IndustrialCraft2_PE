@@ -3,7 +3,8 @@ implements ItemBehavior {
 	readonly capacity = 1200;
 
 	constructor() {
-		super("singleUseBattery", "single_use_battery", "ic_single_use_battery");
+		super("singleUseBattery", "single_use_battery", "ic2_single_use_battery");
+		this.setCategory(ItemCategory.EQUIPMENT);
         ItemName.addTooltip(this.id, `${this.capacity} EU`);
 	}
 

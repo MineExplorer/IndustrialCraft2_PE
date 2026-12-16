@@ -334,6 +334,7 @@
         scannerAdvanced: number,
         scrap: number,
         scrapBox: number,
+        singleUseBattery: number,
         slag: number,
         smallPlutonium: number,
         smallUranium235: number,
